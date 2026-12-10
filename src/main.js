@@ -14,9 +14,12 @@ window.addEventListener('pageshow', (event) => {
   if (!event.persisted || hasToken() || !requiresAuth(router.currentRoute.value)) return
   const root = document.getElementById('app')
   root.style.visibility = 'hidden'
-  logout(router).finally(() => {
-    root.style.visibility = ''
-  })
+  const reveal = () => {
+    // 只有确实到了登录页才恢复显示；否则整页跳转到登录地址（按 base 生成），期间保持隐藏
+    if (router.currentRoute.value.name === 'login') root.style.visibility = ''
+    else location.replace(router.resolve({ name: 'login' }).href)
+  }
+  logout(router).then(reveal, reveal)
 })
 
 // 其他标签页退出（不作为验收项，API-auth-004-admin 第 1 章）：本页令牌被删除后回到登录路由
