@@ -16,6 +16,7 @@ import {
   updateDefect,
 } from '@/api/defect'
 import { ApiError } from '@/api/http'
+import { registerLeavePrompt } from '@/api/session'
 import { charLength, formatDate } from '@/utils/format'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import UiButton from '@/components/UiButton.vue'
@@ -221,7 +222,16 @@ watch(dirty, (d) => {
   if (d) window.addEventListener('beforeunload', onBeforeUnload)
   else window.removeEventListener('beforeunload', onBeforeUnload)
 })
-onBeforeUnmount(() => window.removeEventListener('beforeunload', onBeforeUnload))
+// REQ-004 退出登录：先关闭站内确认与 beforeunload 提示，未提交内容不保留
+const unregisterLeavePrompt = registerLeavePrompt(() => {
+  bypassLeave.value = true
+  if (leaveResolve) resolveLeave(false)
+  window.removeEventListener('beforeunload', onBeforeUnload)
+})
+onBeforeUnmount(() => {
+  unregisterLeavePrompt()
+  window.removeEventListener('beforeunload', onBeforeUnload)
+})
 
 onMounted(load)
 // 修改页在同一组件实例内切换缺陷时重新加载

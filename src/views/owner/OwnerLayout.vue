@@ -1,6 +1,7 @@
 <script setup>
-// 屋主端外壳：侧栏（首页、提交缺陷）+ 内容区。REQ-002 AC-001。
+// 屋主端外壳：侧栏（首页、提交缺陷）+ 顶栏 + 内容区。REQ-002 AC-001；顶栏见 REQ-004 AC-001、AC-006。
 import { RouterLink, RouterView } from 'vue-router'
+import AppTopBar from '@/components/AppTopBar.vue'
 </script>
 
 <template>
@@ -12,9 +13,12 @@ import { RouterLink, RouterView } from 'vue-router'
         <RouterLink :to="{ name: 'defect-new' }" class="nav-item" data-testid="nav-new">提交缺陷</RouterLink>
       </nav>
     </aside>
-    <main class="content">
-      <RouterView :key="$route.fullPath" />
-    </main>
+    <div class="main">
+      <AppTopBar :title="$route.meta.title" />
+      <main class="content">
+        <RouterView :key="$route.fullPath" />
+      </main>
+    </div>
   </div>
 </template>
 
@@ -61,6 +65,13 @@ import { RouterLink, RouterView } from 'vue-router'
 .nav-item.router-link-exact-active {
   background: var(--brand-sidebar-active-bg);
   color: var(--brand-sidebar-text-active);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .content {
