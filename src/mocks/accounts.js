@@ -4,6 +4,8 @@ export const PASSWORD = 'Test@1234'
 export const ACCOUNTS = {
   owner01: { role: 'OWNER', displayName: '陈小明', enabled: true },
   cso01: { role: 'CSO', displayName: '李静', enabled: true },
+  // REQ-005 第二位 CSO（QA-doc-005-admin「测试账号与数据约定」）
+  cso02: { role: 'CSO', displayName: 'CSO 02', enabled: true },
   sub01: { role: 'SUBCONTRACTOR', displayName: '华建装修', enabled: true },
   off01: { role: 'OWNER', displayName: '停用账号', enabled: false },
   owner02: { role: 'OWNER', displayName: '王大伟', enabled: true },

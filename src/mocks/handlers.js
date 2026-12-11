@@ -3,6 +3,7 @@ import { http, HttpResponse, delay } from 'msw'
 import { ACCOUNTS, PASSWORD, SCENARIO_ACCOUNTS, isEnabled } from './accounts'
 import { issueToken, parseToken } from './token'
 import { defectHandlers } from './defects'
+import { docHandlers } from './docs'
 
 const BASE = import.meta.env.VITE_API_BASE
 const EXPIRES_IN = 28800
@@ -85,4 +86,5 @@ export const handlers = [
   }),
 
   ...defectHandlers,
+  ...docHandlers,
 ]

@@ -6,6 +6,8 @@ import OwnerLayout from '@/views/owner/OwnerLayout.vue'
 import OwnerHomeView from '@/views/owner/OwnerHomeView.vue'
 import DefectFormView from '@/views/owner/DefectFormView.vue'
 import DefectDetailView from '@/views/owner/DefectDetailView.vue'
+import OwnerDocumentsView from '@/views/doc/OwnerDocumentsView.vue'
+import CsoDocumentsView from '@/views/doc/CsoDocumentsView.vue'
 import { hasToken } from '@/api/session'
 import { HOME_BY_ROLE } from './homes'
 
@@ -41,6 +43,8 @@ const routes = [
         props: (route) => ({ mode: 'edit', defectId: route.params.defectId }),
         meta: { title: '修改缺陷' },
       },
+      // REQ-005 屋主交房文件页；角色不符由页面显示「无权限执行此操作」（D2）
+      { path: 'documents', name: 'owner-documents', component: OwnerDocumentsView, meta: { title: '交房文件' } },
     ],
   },
   // CSO、分包占位首页，外壳带顶栏
@@ -55,6 +59,14 @@ const routes = [
         { path: '', name: home.name, component: RoleHomeView, props: { role, title: home.title }, meta: { title: home.title } },
       ],
     })),
+  // REQ-005 CSO 交房文件管理页，外壳同 CSO 首页；角色不符由页面显示「无权限执行此操作」（D2）
+  {
+    path: '/cso/documents',
+    component: RoleLayout,
+    props: { homeName: HOME_BY_ROLE.CSO.name },
+    meta: { requiresAuth: true },
+    children: [{ path: '', name: 'cso-documents', component: CsoDocumentsView, meta: { title: '交房文件管理' } }],
+  },
 ]
 
 const router = createRouter({
