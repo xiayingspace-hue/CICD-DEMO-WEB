@@ -27,3 +27,17 @@ export function formatDate(date) {
 export function charLength(s) {
   return Array.from(s).length
 }
+
+const MB = 1048576
+
+/**
+ * 文件大小（REQ-005 需求第 9 章，PR #17 Q3 a）：小于 1MB（1048576 字节）显示 KB 整数，否则 MB 一位小数；均四舍五入。
+ * 1048575 → `1024 KB`，1048576 → `1.0 MB`。按整数运算，避免 toFixed 的二进制舍入误差。
+ */
+export function formatFileSize(bytes) {
+  const b = Number(bytes)
+  if (!Number.isFinite(b) || b < 0) return ''
+  if (b < MB) return `${Math.floor((b * 2 + 1024) / 2048)} KB`
+  const tenths = Math.floor((b * 20 + MB) / (MB * 2))
+  return `${Math.floor(tenths / 10)}.${tenths % 10} MB`
+}

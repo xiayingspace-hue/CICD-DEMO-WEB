@@ -1,0 +1,153 @@
+/* 交房文件两页共用的样式（屋主文件页、CSO 管理页），只作用于 .doc-page 内 */
+.doc-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1160px;
+}
+
+.doc-page .card {
+  padding: 24px;
+  border-radius: var(--brand-radius-lg);
+  background: var(--brand-surface);
+  box-shadow: var(--brand-shadow-md);
+}
+
+.doc-page .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.doc-page .page-title {
+  margin: 0;
+  font-size: 22px;
+}
+
+.doc-page .page-subtitle {
+  margin: 4px 0 0;
+  color: var(--brand-text-secondary);
+}
+
+.doc-page .state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 0;
+  color: var(--brand-text-secondary);
+}
+
+.doc-page .state.error {
+  color: var(--brand-danger);
+}
+
+.doc-page .table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.doc-page .table th,
+.doc-page .table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--brand-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.doc-page .table th {
+  color: var(--brand-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 标题、说明单行省略，title 属性显示完整内容（AC-018） */
+.doc-page .cell-title,
+.doc-page .cell-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-page .cell-desc {
+  color: var(--brand-text-secondary);
+}
+
+.doc-page .title-link {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--brand-accent);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.doc-page .op-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--brand-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.doc-page .op-link.danger {
+  color: var(--brand-danger);
+}
+
+.doc-page .op-link + .op-link {
+  margin-left: 12px;
+}
+
+.doc-page .title-link:hover,
+.doc-page .op-link:hover {
+  text-decoration: underline;
+}
+
+.doc-page .title-link:focus-visible,
+.doc-page .op-link:focus-visible {
+  outline: none;
+  box-shadow: var(--brand-focus-ring);
+}
+
+.doc-page .nowrap {
+  color: var(--brand-text-secondary);
+  white-space: nowrap;
+}
+
+.doc-page .tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--brand-radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.doc-page .tag.success {
+  background: var(--brand-status-success-tint);
+  color: var(--brand-status-success);
+}
+
+.doc-page .tag.neutral {
+  background: var(--brand-status-neutral-tint);
+  color: var(--brand-status-muted);
+}
+
+.doc-page .pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+  color: var(--brand-text-secondary);
+}

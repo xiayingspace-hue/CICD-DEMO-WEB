@@ -11,6 +11,7 @@ const props = defineProps({
   confirmText: { type: String, required: true },
   danger: { type: Boolean, default: false },
   testid: { type: String, required: true }, // 例如 m-submit，按钮为 `${testid}-cancel` / `${testid}-confirm`
+  busy: { type: Boolean, default: false }, // 等待接口返回：两个按钮禁用，Esc 不关闭（REQ-005 D4）
 })
 const emit = defineEmits(['cancel', 'confirm'])
 
@@ -26,13 +27,13 @@ watch(
 </script>
 
 <template>
-  <div v-if="open" class="overlay" :data-testid="testid" @keydown.esc="emit('cancel')">
+  <div v-if="open" class="overlay" :data-testid="testid" @keydown.esc="!busy && emit('cancel')">
     <div class="modal" role="dialog" aria-modal="true" :aria-label="title">
       <h3 class="modal-title" :class="{ danger }">{{ title }}</h3>
       <p class="modal-text">{{ text }}</p>
       <div class="modal-actions">
-        <UiButton ref="cancelBtn" :data-testid="`${testid}-cancel`" @click="emit('cancel')">{{ cancelText }}</UiButton>
-        <UiButton :variant="danger ? 'danger' : 'primary'" :data-testid="`${testid}-confirm`" @click="emit('confirm')">{{ confirmText }}</UiButton>
+        <UiButton ref="cancelBtn" :disabled="busy" :data-testid="`${testid}-cancel`" @click="emit('cancel')">{{ cancelText }}</UiButton>
+        <UiButton :variant="danger ? 'danger' : 'primary'" :disabled="busy" :data-testid="`${testid}-confirm`" @click="emit('confirm')">{{ confirmText }}</UiButton>
       </div>
     </div>
   </div>
